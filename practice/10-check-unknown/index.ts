@@ -20,6 +20,19 @@ interface Post {
 
 // Write the function isPost(value: unknown): value is Post
 
+
+// Type guard function
+function isPost(value: unknown): value is Post {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "number" &&
+    "title" in value &&
+    typeof value.title === "string"
+  );
+}
+
 const answers: unknown[] = [
   { id: 1, title: "Good" },
   { id: "2", title: "Wrong id" },

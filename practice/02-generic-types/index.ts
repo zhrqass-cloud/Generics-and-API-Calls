@@ -12,12 +12,12 @@
 // Ana is 25
 
 // 1. Make wrap generic: it takes a value and returns a list with this value.
-function wrap(value: string): string[] {
+function wrap<T>(value: T): [T] {
   return [value];
 }
 
 // 2. Make pair generic with two types, T and U.
-function pair(left: string, right: string): [string, string] {
+function pair<T,U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 

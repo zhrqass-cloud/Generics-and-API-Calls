@@ -22,3 +22,12 @@ const users: User[] = [{ id: 7, name: "Ana" }];
 console.log(findById(posts, 2)?.title);
 console.log(findById(users, 7)?.name);
 console.log(findById(users, 1)?.name ?? "not found");
+
+
+
+interface podt {id:number }
+
+
+function findById<T extends { id: number }>(items: T[], id: number): T | undefined{
+    return items.find((item)=>item.id===id);
+}

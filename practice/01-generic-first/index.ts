@@ -19,3 +19,12 @@ const word: string | undefined = last(["a", "b", "c"]);
 console.log(num);
 console.log(word);
 console.log(first([]));
+
+
+function  first<T>(arr:T[]): T| undefined{
+    return arr[0];
+};
+
+function  last<T>(arr:T[]): T| undefined{
+    return arr[arr.length-1];
+};

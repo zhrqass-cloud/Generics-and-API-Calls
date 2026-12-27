@@ -16,6 +16,18 @@ interface Post { id: number; title: string; }
 
 // Write the generic function getJson<T>(path: string): Promise<T>
 
+async function getJson<T>(path: string): Promise<T> {
+  const response = await fetch(API + path);
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  return response.json();
+}
+
+
+
 const user = await getJson<User>("/users/1");
 const posts = await getJson<Post[]>("/users/1/posts");
 

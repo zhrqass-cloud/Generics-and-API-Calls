@@ -20,3 +20,40 @@ const API = "https://jsonplaceholder.typicode.com";
 // Write the interface PostComment, the function getJson<T> and load the comments of post 1.
 // Then print: how many comments there are, and every email in small letters.
 
+
+
+// 1. Interface
+interface PostComment {
+  id: number;
+  name: string;
+  email: string;
+  body: string;
+}
+
+// 2. Generic function
+async function getJson<T>(url: string): Promise<T> {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch data");
+  }
+
+  return response.json() as Promise<T>;
+}
+
+// 3. Load comments
+async function loadComments(): Promise<void> {
+  const comments = await getJson<PostComment[]>(
+    API + "/posts/1/comments"
+  );
+
+  // 4. Print number of comments
+  console.log(comments.length);
+
+  // 5. Print emails in lowercase
+  for (const comment of comments) {
+    console.log(comment.email.toLowerCase());
+  }
+}
+
+loadComments();

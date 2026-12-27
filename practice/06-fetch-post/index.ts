@@ -10,14 +10,29 @@
 // 1
 // 9
 
+
+// Task 6: fetch-post (Medium)
+
 const API = "https://jsonplaceholder.typicode.com";
 
-// 1. Write the interface Post: userId, id, title, body.
+// 1. Define the Post interface
+interface Post {
+  userId: number;
+  id: number;
+  title: string;
+  body: string;
+}
 
-// 2. Write async function getPost(id: number): Promise<Post>
+// 2. Fetch one post from the API
+async function getPost(id: number): Promise<Post> {
+  const response = await fetch(`${API}/posts/${id}`);
+  return response.json();
+}
 
+// 3. Get post number 1
 const post = await getPost(1);
 
+// 4. Display the results
 console.log(post.id);
 console.log(post.userId);
 console.log(post.title.split(" ").length);
